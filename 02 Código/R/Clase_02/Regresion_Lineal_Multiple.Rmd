@@ -133,8 +133,16 @@ Donde: $\beta_1 = \mu$, $\beta_2 = 1/r$, $\beta_3 = \alpha_1/r$, $\beta_4 = \alp
 
 Por lo tanto: $\beta_3 + \beta_4 + \beta_5 = 1$.
 
-```{r fig-nerlove, echo=FALSE, out.width="50%", fig.cap="Función de costo verdadera vs. estimada (Nerlove, 1963)"}
-knitr::include_graphics("Nerlove.png")
+```{r fig-nerlove, echo=FALSE, fig.width=6, fig.height=4, fig.cap="Función de costo verdadera y estimada. Elaboración propia con base en Nerlove (1963)"}
+q <- seq(0, 10, length.out = 400)
+verdadero <- 3 * q^0.5 + 0.0009 * q^4
+estimado  <- 2.45 * q^0.77
+par(mar = c(3, 3, 1, 1), mgp = c(1.5, 0.5, 0))
+plot(q, verdadero, type = "l", lwd = 2, col = "steelblue", bty = "l",
+     xaxt = "n", yaxt = "n", xlab = "Producción", ylab = "Costo")
+lines(q, estimado, lwd = 2, lty = 2, col = "firebrick")
+legend("topleft", c("Verdadera", "Estimada"), lwd = 2, lty = 1:2,
+       col = c("steelblue", "firebrick"), bty = "n")
 ```
 
 # Plan de la clase
