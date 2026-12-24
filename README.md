@@ -23,6 +23,4 @@ Este repositorio contiene los temario, scripts, notebooks y demás materiales de
 Estas licencias no cubren el material siguiente, que conserva los términos de su fuente o de sus autores:
 
 - Los datos, entre ellos los de Nerlove (1963), gasolineras, movilidad, población, consumo de agua y mosquitos.
-- Las tablas de distribuciones de probabilidad.
-- Los cuadernos introductorios de Pandas y Matplotlib.
 - Las citas, los datos y las figuras que se atribuyan a otros autores.
