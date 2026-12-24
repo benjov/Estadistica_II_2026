@@ -75,8 +75,31 @@ Para enfocarnos en la conexión entre la eficiencia de producción y el producto
 
 Si vemos la siguiente Figura, las curvas de AC y MC de la empresa A están a la izquierda de las de la empresa B porque la empresa A es menos eficiente que B. Esto es derivado de que la industria es competida, ambas empresas enfrentan el mismo precio $p$. Dado que la cantidad está determinada por la intersección de MC y el precio de mercado, las combinaciones de cantidad / producto y el AC para las dos empresas se ilustra en la Figura.
 
-```{r fig-hayashi, echo=FALSE, out.width="70%", fig.cap="Curvas de AC y MC para dos empresas (Hayashi, p. 62)"}
-knitr::include_graphics("Hayashi_p62.png")
+```{r fig-costos, echo=FALSE, fig.width=8, fig.height=4, fig.cap="Costo medio (AC) y marginal (MC) de dos empresas. Elaboración propia con base en Hayashi (2000)"}
+# Costo cuadratico con costo fijo: C(q) = F + c q^2 / 2
+curvas <- function(cc, FF, nombre, precio, hasta) {
+  q  <- seq(0.35, 1.25, length.out = 200) * hasta
+  mc <- cc * q
+  ac <- FF / q + cc * q / 2
+  lines(q, mc, lwd = 2, col = "steelblue")
+  lines(q, ac, lwd = 2, col = "firebrick")
+  text(max(q), max(mc), bquote(MC[.(nombre)]), pos = 3, col = "steelblue")
+  text(max(q), ac[200], bquote(AC[.(nombre)]), pos = 4, col = "firebrick")
+  qe <- precio / cc
+  ae <- FF / qe + cc * qe / 2
+  segments(qe, 0, qe, precio, lty = 3)
+  points(qe, ae, pch = 19)
+  text(qe, ae, nombre, pos = 1)
+  c(qe, ae)
+}
+par(mar = c(3, 3, 1, 1), mgp = c(1.5, 0.5, 0))
+plot(NULL, xlim = c(0, 12), ylim = c(0, 6), xaxt = "n", yaxt = "n",
+     xlab = "Producción", ylab = "AC, MC", bty = "l", yaxs = "i")
+abline(h = 4, lty = 2)
+axis(2, at = 4, labels = "p", las = 1)
+A <- curvas(4 / 3, 3.0, "A", 4, 3)
+B <- curvas(4 / 8, 4.5, "B", 4, 8)
+lines(c(A[1], B[1]), c(A[2], B[2]), lty = 2, col = "gray50")
 ```
 
 De esta forma, la curva que resulta de conectar los puntos A y B puede tener una pendiente negativa, dando la impresión de un escenario de rendimientos crecientes a escala en la industria, ya que la agregación de todos los puntos de las empresas individuales conformarán la curva de costos promedio de la industria.
